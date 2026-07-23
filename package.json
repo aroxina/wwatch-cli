@@ -1,0 +1,17 @@
+{
+  "name": "wwatch-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Poll a stub JSON-RPC endpoint and log address balance deltas.",
+  "author": "Paige Bennett",
+  "license": "MIT",
+  "bin": {
+    "wwatch": "./bin/wwatch.js"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/rpc.ts && node --experimental-strip-types --check src/wwatch.ts && node --experimental-strip-types --check tests/wwatch.test.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "wwatch": "node --experimental-strip-types src/wwatch.ts"
+  }
+}
