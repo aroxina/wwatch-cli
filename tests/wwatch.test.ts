@@ -42,6 +42,17 @@ test('getBalance posts eth_getBalance', async () => {
   assert.deepEqual(body.params, ['0xabc', 'latest']);
 });
 
+test('getBalance rejects invalid address', async () => {
+  const mock: Fetcher = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => ({ result: '0x0' }),
+    text: async () => '',
+  });
+
+  await assert.rejects(() => getBalance('http://stub', 'abc', mock), /invalid address/);
+});
+
 test('getBalance surfaces JSON-RPC errors', async () => {
   const mock: Fetcher = async () => ({
     ok: true,
